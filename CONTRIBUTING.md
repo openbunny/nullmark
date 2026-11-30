@@ -16,9 +16,16 @@ How to build, test, and submit a change to `nullmark`.
 ## Development
 
 - Install the toolchain and the git hooks once per clone: `just install`.
-  `mise.toml` pins the tools. Xcode, and LLVM and cppcheck under
-  `/opt/homebrew`, come from the machine; `mupdf/CMakeLists.txt` pins MuPDF; the header of the `justfile` lists
-  them.
+  `mise.toml` owns the mise tool versions. Xcode stays outside the Nix shell:
+  `swift`, `swift format`, `xcodebuild` and `codesign` come from Xcode 27.
+  When `NULLMARK_LLVM_BIN` is set, the `dev` preset and the `just` recipes use
+  that LLVM prefix, and `NULLMARK_CPPCHECK` when that variable is set. When
+  `NULLMARK_LLVM_BIN` is unset, they use `/opt/homebrew/opt/llvm/bin` and
+  `cppcheck` on `PATH`. CI takes the unset path. `mupdf/CMakeLists.txt` pins
+  MuPDF. The `justfile` header names the same split.
+- Enter the shell with `nix develop`. direnv enters it by reading `.envrc`,
+  whose line is `use flake`. Update the pinned Nix inputs with
+  `nix flake update` and commit `flake.lock`.
 - `lefthook.yml` runs `fmt-check`, `lint`, `typecheck` and `secrets` before each
   commit and `just check` before each push.
 - Run `just check` before opening a pull request. It runs the gates in parallel and reports every failure.

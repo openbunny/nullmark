@@ -14,8 +14,11 @@ non-zero if any failed, so one run reports every failure. A gate that needs a
 build depends on the recipe that makes it, and `just` runs that recipe once per
 invocation. `just --list` prints the recipes. `just install` installs the pinned toolchain from
 `mise.toml`, the Python environment from `tests/uv.lock` and the git hooks
-from `lefthook.yml`; `just ci-check` runs it, then the gates. Xcode, and
-LLVM and cppcheck under `/opt/homebrew`, come from the machine.
+from `lefthook.yml`; `just ci-check` runs it, then the gates. `mise.toml`
+owns the mise tool versions. Xcode stays outside the Nix shell. When
+`NULLMARK_LLVM_BIN` is set, LLVM and cppcheck come from that prefix; when
+it is unset, they come from `/opt/homebrew`. `nix develop` sets the
+variable.
 [README.md](README.md) and [CONTRIBUTING.md](CONTRIBUTING.md) describe setup
 and contribution terms.
 

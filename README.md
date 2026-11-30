@@ -88,12 +88,19 @@ app is ad-hoc signed (`Signing.xcconfig`).
 Requirements:
 
 - macOS 27 or later on Apple silicon (`MACOSX_DEPLOYMENT_TARGET` in
-  `project.yml`; MuPDF is built for the host architecture only, and the build
-  runs clang from the Apple-silicon Homebrew prefix `/opt/homebrew`).
-- Xcode 27 (`.xcode-version`).
-- Homebrew: `brew install mise llvm cppcheck`. The `dev` CMake preset that
-  builds the core runs clang-tidy and cppcheck. MuPDF builds through the
-  `mupdf` preset (`just mupdf`).
+  `project.yml`). MuPDF is built for the host architecture only.
+- Xcode 27 (`.xcode-version`). `swift`, `swift format`, `xcodebuild` and
+  `codesign` come from that Xcode. The Nix shell does not supply them.
+- LLVM and cppcheck. `nix develop` puts them on `PATH` and exports
+  `NULLMARK_LLVM_BIN`. direnv loads the same shell from `.envrc` (`use flake`).
+  With `NULLMARK_LLVM_BIN` unset, the `dev` preset and the `just` recipes use
+  `/opt/homebrew/opt/llvm/bin` and `cppcheck` on `PATH`. CI installs that pair
+  with `brew install llvm cppcheck`. Update the pinned Nix inputs with
+  `nix flake update` and commit `flake.lock`.
+- The tools `mise.toml` pins. `mise.toml` owns their versions. `just install`
+  runs `mise install`. The Nix shell also has those tools on `PATH`. The `dev`
+  preset runs clang-tidy and cppcheck. MuPDF builds through the `mupdf` preset
+  (`just mupdf`).
 
 Build and run:
 
@@ -202,7 +209,9 @@ no remote script, font or telemetry.
 
 ## Development
 
-`mise.toml` pins the tool versions. Run the gates with:
+`mise.toml` owns the mise tool versions. `nix develop` selects the shell's
+LLVM and cppcheck; with `NULLMARK_LLVM_BIN` unset, those tools come from
+`/opt/homebrew`. Run the gates with:
 
 ```sh
 just install
