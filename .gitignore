@@ -12,3 +12,6 @@ CTask4PDF/fuzz/leak-*
 CTask4PDF/fuzz/timeout-*
 CTask4PDF/fuzz/oom-*
 .claude/worktrees/
+.direnv/
+result
+result-*
