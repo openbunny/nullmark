@@ -1,8 +1,11 @@
-# Prerequisites outside mise.toml: Xcode, and llvm and cppcheck under
-# /opt/homebrew. Apple's clang ships no libFuzzer or LeakSanitizer.
+# Prerequisites outside mise.toml: Xcode, and LLVM and cppcheck.
+# Apple's clang ships no libFuzzer or LeakSanitizer.
+# NULLMARK_LLVM_BIN, when set, is the LLVM prefix these recipes prepend.
+# Unset, that prefix is /opt/homebrew/opt/llvm/bin.
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
-export PATH := "/opt/homebrew/opt/llvm/bin:" + env("PATH")
+llvm_bin := env("NULLMARK_LLVM_BIN", "/opt/homebrew/opt/llvm/bin")
+export PATH := llvm_bin + ":" + env("PATH")
 
 c_sources := "CTask4PDF/*.c CTask4PDF/*/*.[ch] AppTests/Support/*.c App/*.h"
 
@@ -77,7 +80,7 @@ fuzz: build
 
 coverage: mupdf
     cmake --workflow --preset coverage
-    gcovr build/coverage
+    gcovr --gcov-executable "{{llvm_bin}}/llvm-cov gcov" build/coverage
 
 actions:
     actionlint
