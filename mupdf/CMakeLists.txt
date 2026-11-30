@@ -11,7 +11,10 @@ cmake_path(NORMAL_PATH MUPDF_PREFIX OUTPUT_VARIABLE MUPDF_PREFIX)
 # Reason: MuPDF's Makefile links OpenSSL, X11 and GLUT when pkg-config finds
 # them, which would put a Homebrew dylib back on the link line of a static
 # build. The core uses none of them.
-set(MUPDF_MAKE_ARGS build=release HAVE_LIBCRYPTO=no HAVE_X11=no HAVE_GLUT=no)
+# Reason: Make 4 writes ar response files. `xcrun ar` does not read them.
+# Xcode's make is 3.81, so that path is off unless a newer make is first on PATH.
+set(MUPDF_MAKE_ARGS build=release HAVE_LIBCRYPTO=no HAVE_X11=no HAVE_GLUT=no
+  USE_ARGUMENT_FILE=no)
 set(MUPDF_VERSION 1.28.5)
 ExternalProject_Add(mupdf-source
   URL https://mupdf.com/downloads/archive/mupdf-${MUPDF_VERSION}-source.tar.gz
