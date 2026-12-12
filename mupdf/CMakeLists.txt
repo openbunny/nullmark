@@ -15,7 +15,7 @@ cmake_path(NORMAL_PATH MUPDF_PREFIX OUTPUT_VARIABLE MUPDF_PREFIX)
 # Xcode's make is 3.81, so that path is off unless a newer make is first on PATH.
 set(MUPDF_MAKE_ARGS build=release HAVE_LIBCRYPTO=no HAVE_X11=no HAVE_GLUT=no
   USE_ARGUMENT_FILE=no)
-set(MUPDF_VERSION 1.28.5)
+set(MUPDF_VERSION 1.28.7)
 ExternalProject_Add(mupdf-source
   URL https://mupdf.com/downloads/archive/mupdf-${MUPDF_VERSION}-source.tar.gz
   URL_HASH SHA256=98a5c10cda20c3992cdf76ff6b2a1149c32bd79cc796d3f703230b1185b7e934
