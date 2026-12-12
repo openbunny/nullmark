@@ -21,7 +21,7 @@ jobs:
           persist-credentials: false
       - name: select Xcode
         run: sudo xcode-select --switch /Applications/Xcode_27.0.app
-      - uses: jdx/mise-action@7a4e45a543138629540c9a1616d08632b893e492 # v5.0.1
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
           cache: false
       - name: install Homebrew prerequisites
